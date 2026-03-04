@@ -1,0 +1,8 @@
+@media (max-width: 767px) {
+
+    body,
+    #root,
+    .App {
+        padding-top: 60px;
+    }
+}

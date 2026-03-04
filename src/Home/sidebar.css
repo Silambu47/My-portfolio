@@ -1,0 +1,397 @@
+/* ===================================================
+   INTERNAL TOGGLE SIDEBAR - Only hamburger visible when closed
+   =================================================== */
+:root {
+    --sb-width: 280px;
+    --sb-collapsed-width: 60px;
+    --sb-bg-dark: linear-gradient(180deg,
+            rgba(15, 15, 26, 0.95) 0%,
+            rgba(26, 26, 46, 0.92) 50%,
+            rgba(33, 33, 64, 0.88) 100%);
+    --sb-bg-light: linear-gradient(180deg, #ffffff 0%, #f5f7fb 55%, #edf1f9 100%);
+    --sb-accent: #667eea;
+    --sb-accent-alt: #889dff;
+    --sb-transition: 0.35s cubic-bezier(.25, .46, .45, .94);
+    --focus-ring: 2px solid var(--sb-accent);
+}
+
+.sidebar {
+    position: fixed;
+    inset: 0 auto 0 0;
+    height: 100vh;
+    width: var(--sb-width);
+    display: flex;
+    flex-direction: column;
+    background: var(--sb-bg-dark);
+    color: #fff;
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    box-shadow: 4px 0 28px rgba(0, 0, 0, 0.45);
+    transition: width var(--sb-transition), background var(--sb-transition);
+    overflow: hidden;
+    z-index: 1000;
+}
+
+.sidebar.light {
+    background: var(--sb-bg-light);
+    color: #1e293b;
+}
+
+/* States */
+.sidebar.mobile.closed {
+    width: var(--sb-collapsed-width);
+    background: transparent;
+    box-shadow: none;
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+}
+
+.sidebar.mobile.open,
+.sidebar.desktop {
+    width: var(--sb-width);
+}
+
+/* Overlay only when mobile and open */
+.sidebar-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.55);
+    z-index: 900;
+    animation: fadeIn .3s ease;
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+    }
+
+    to {
+        opacity: 1;
+    }
+}
+
+/* Header / Toggle */
+.sidebar-header {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    min-height: 64px;
+    padding: 10px 10px 10px 10px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+.sidebar.light .sidebar-header {
+    border-bottom: 1px solid rgba(0, 0, 0, 0.12);
+}
+
+/* Center toggle when collapsed */
+.sidebar.mobile.closed .sidebar-header {
+    justify-content: center;
+}
+
+/* Toggle button */
+.sidebar-toggle-btn {
+    width: 44px;
+    height: 44px;
+    border-radius: 14px;
+    border: 1px solid rgba(255, 255, 255, 0.25);
+    background: rgba(0, 0, 0, 0.35);
+    color: #fff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 18px;
+    cursor: pointer;
+    transition: background .3s ease, transform .3s ease;
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+}
+
+.sidebar-toggle-btn:hover {
+    background: rgba(255, 255, 255, 0.22);
+    transform: scale(1.05);
+}
+
+.sidebar-toggle-btn:active {
+    transform: scale(.9);
+}
+
+.sidebar-toggle-btn:focus-visible {
+    outline: var(--focus-ring);
+    outline-offset: 2px;
+}
+
+.sidebar.light .sidebar-toggle-btn {
+    background: rgba(255, 255, 255, 0.7);
+    color: #1e293b;
+    border-color: rgba(0, 0, 0, 0.25);
+}
+
+.sidebar.light .sidebar-toggle-btn:hover {
+    background: rgba(0, 0, 0, 0.12);
+}
+
+/* Brand only visible open */
+.sidebar-brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    min-width: 0;
+}
+
+.profile-image-small {
+    width: 38px;
+    height: 38px;
+    border-radius: 50%;
+    overflow: hidden;
+    border: 2px solid rgba(255, 255, 255, 0.25);
+    flex-shrink: 0;
+}
+
+.profile-image-small img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.brand-text {
+    font-size: 16px;
+    font-weight: 600;
+    letter-spacing: .5px;
+    white-space: nowrap;
+}
+
+/* Inner (scroll) content only when open */
+.sidebar-inner {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    overflow-y: auto;
+    scrollbar-gutter: stable;
+}
+
+/* Profile block */
+.profile-block {
+    text-align: center;
+    padding: 26px 20px 18px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.sidebar.light .profile-block {
+    border-bottom: 1px solid rgba(0, 0, 0, 0.1);
+}
+
+.profile-image-large {
+    width: 110px;
+    height: 110px;
+    margin: 0 auto 14px;
+    border-radius: 50%;
+    overflow: hidden;
+    border: 3px solid rgba(255, 255, 255, 0.25);
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.35);
+}
+
+.profile-image-large img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.profile-name {
+    margin: 0 0 6px;
+    font-size: 1.4rem;
+    font-weight: 600;
+    letter-spacing: .5px;
+}
+
+.profile-status {
+    font-size: .85rem;
+    color: rgba(255, 255, 255, 0.65);
+}
+
+.sidebar.light .profile-status {
+    color: #64748b;
+}
+
+/* Navigation */
+.nav-links {
+    padding: 24px 14px 12px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.nav-item {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 14px 16px;
+    border-radius: 14px;
+    text-decoration: none;
+    background: rgba(255, 255, 255, 0.04);
+    color: rgba(255, 255, 255, 0.85);
+    font-size: 14px;
+    font-weight: 500;
+    position: relative;
+    border: 1px solid transparent;
+    transition: background .3s ease, color .3s ease, transform .3s ease, box-shadow .3s ease, border-color .3s ease;
+}
+
+.sidebar.light .nav-item {
+    background: rgba(0, 0, 0, 0.05);
+    color: #334155;
+}
+
+.nav-item::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    bottom: 0;
+    width: 4px;
+    background: var(--sb-accent);
+    transform: scaleY(0);
+    transform-origin: top;
+    transition: transform .3s ease;
+    border-radius: 0 4px 4px 0;
+}
+
+.nav-item:hover::before,
+.nav-item.active::before {
+    transform: scaleY(1);
+}
+
+.nav-item:hover,
+.nav-item.active {
+    background: rgba(102, 126, 234, 0.18);
+    color: var(--sb-accent-alt);
+    transform: translateX(6px);
+    border-color: rgba(102, 126, 234, 0.45);
+    box-shadow: 0 6px 18px -4px rgba(102, 126, 234, 0.3);
+}
+
+.sidebar.light .nav-item:hover,
+.sidebar.light .nav-item.active {
+    background: rgba(102, 126, 234, 0.22);
+    color: #1f2937;
+}
+
+.nav-icon {
+    width: 22px;
+    height: 22px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 18px;
+    transition: transform .3s ease;
+}
+
+.nav-item:hover .nav-icon,
+.nav-item.active .nav-icon {
+    transform: scale(1.15);
+}
+
+.nav-label {
+    flex: 1;
+    white-space: nowrap;
+    letter-spacing: .3px;
+}
+
+/* Footer */
+.sidebar-footer {
+    padding: 18px 16px 24px;
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+    margin-top: auto;
+}
+
+.sidebar.light .sidebar-footer {
+    border-top: 1px solid rgba(0, 0, 0, 0.12);
+}
+
+.theme-toggle-btn {
+    width: 100%;
+    padding: 12px 16px;
+    background: rgba(255, 255, 255, 0.12);
+    border: 1px solid rgba(255, 255, 255, 0.28);
+    border-radius: 14px;
+    color: #fff;
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: .4px;
+    cursor: pointer;
+    transition: background .3s ease, transform .3s ease, box-shadow .3s ease;
+}
+
+.theme-toggle-btn:hover {
+    background: rgba(255, 255, 255, 0.2);
+    transform: translateY(-2px);
+    box-shadow: 0 8px 20px -6px rgba(0, 0, 0, 0.55);
+}
+
+.theme-toggle-btn:active {
+    transform: translateY(0);
+    box-shadow: none;
+}
+
+.sidebar.light .theme-toggle-btn {
+    background: rgba(0, 0, 0, 0.06);
+    color: #1e293b;
+    border-color: rgba(0, 0, 0, 0.25);
+}
+
+.sidebar.light .theme-toggle-btn:hover {
+    background: rgba(0, 0, 0, 0.12);
+}
+
+/* Scrollbar */
+.sidebar-inner::-webkit-scrollbar {
+    width: 6px;
+}
+
+.sidebar-inner::-webkit-scrollbar-track {
+    background: rgba(255, 255, 255, 0.05);
+}
+
+.sidebar-inner::-webkit-scrollbar-thumb {
+    background: rgba(255, 255, 255, 0.25);
+    border-radius: 3px;
+}
+
+.sidebar-inner::-webkit-scrollbar-thumb:hover {
+    background: rgba(255, 255, 255, 0.35);
+}
+
+.sidebar.light .sidebar-inner::-webkit-scrollbar-track {
+    background: rgba(0, 0, 0, 0.06);
+}
+
+.sidebar.light .sidebar-inner::-webkit-scrollbar-thumb {
+    background: rgba(0, 0, 0, 0.25);
+}
+
+.sidebar.light .sidebar-inner::-webkit-scrollbar-thumb:hover {
+    background: rgba(0, 0, 0, 0.35);
+}
+
+/* Desktop: hide toggle (always open) */
+@media (min-width: 769px) {
+    .sidebar-toggle-btn {
+        display: none;
+    }
+}
+
+/* Reduced motion */
+@media (prefers-reduced-motion: reduce) {
+
+    .sidebar,
+    .sidebar-toggle-btn,
+    .nav-item,
+    .theme-toggle-btn {
+        transition: none !important;
+    }
+
+    .nav-item:hover,
+    .nav-item.active {
+        transform: none;
+    }
+}

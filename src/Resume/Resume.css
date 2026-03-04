@@ -1,0 +1,340 @@
+.resume-container {
+  max-width: 100%;
+  background: #f5f5f5;
+  min-height: 100vh;
+  padding: 2rem;
+  font-family: 'Times New Roman', serif;
+}
+
+.resume-actions {
+  display: flex;
+  justify-content: center;
+  margin-bottom: 2rem;
+}
+
+.download-link {
+  text-decoration: none;
+}
+
+.download-button {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  background: #2c3e50;
+  color: white;
+  padding: 0.75rem 1.5rem;
+  border: none;
+  border-radius: 5px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  font-size: 0.9rem;
+}
+
+.download-button:hover {
+  background: #34495e;
+  transform: translateY(-1px);
+}
+
+.resume-page {
+  max-width: 210mm;
+  min-height: 297mm;
+  margin: 0 auto;
+  background: white;
+  padding: 25mm;
+  box-shadow: 0 0 20px rgba(0, 0, 0, 0.1);
+  line-height: 1.4;
+  color: #333;
+}
+
+/* Header Styles */
+.resume-header {
+  text-align: center;
+  margin-bottom: 1.5rem;
+  border-bottom: 2px solid #000;
+  padding-bottom: 1rem;
+}
+
+.name {
+  font-size: 2.2rem;
+  font-weight: bold;
+  margin: 0;
+  letter-spacing: 2px;
+  color: #000;
+}
+
+.title {
+  font-size: 1.1rem;
+  margin: 0.5rem 0;
+  color: #555;
+  font-style: italic;
+}
+
+.contact-details {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 1rem;
+  margin-top: 0.5rem;
+  font-size: 0.9rem;
+}
+
+.contact-details span {
+  color: #666;
+}
+
+/* Section Styles */
+.section {
+  margin-bottom: 1.5rem;
+}
+
+.section-heading {
+  font-size: 1.1rem;
+  font-weight: bold;
+  margin: 0 0 0.3rem 0;
+  color: #000;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+.section-line {
+  width: 100%;
+  height: 1px;
+  background: #000;
+  margin-bottom: 0.8rem;
+}
+
+/* Professional Summary */
+.summary-text {
+  margin: 0;
+  font-size: 0.95rem;
+  line-height: 1.6;
+  text-align: justify;
+}
+
+/* Work Experience */
+.job {
+  margin-bottom: 1.2rem;
+}
+
+.job-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: 0.5rem;
+}
+
+.job-title {
+  font-size: 1rem;
+  font-weight: bold;
+  margin: 0;
+  color: #000;
+}
+
+.company {
+  font-size: 0.9rem;
+  margin: 0.2rem 0 0 0;
+  color: #555;
+  font-style: italic;
+}
+
+.duration {
+  font-size: 0.9rem;
+  color: #666;
+  margin: 0;
+  text-align: right;
+}
+
+.job-responsibilities {
+  margin: 0;
+  padding-left: 1.2rem;
+}
+
+.job-responsibilities li {
+  font-size: 0.9rem;
+  margin-bottom: 0.3rem;
+  line-height: 1.5;
+}
+
+/* Education */
+.education {
+  margin-bottom: 1rem;
+}
+
+.education-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+}
+
+.degree {
+  font-size: 1rem;
+  font-weight: bold;
+  margin: 0;
+  color: #000;
+}
+
+.institution {
+  font-size: 0.9rem;
+  margin: 0.2rem 0 0 0;
+  color: #555;
+  font-style: italic;
+}
+
+.education-right {
+  text-align: right;
+}
+
+.grade {
+  font-size: 0.9rem;
+  color: #666;
+  margin: 0.2rem 0 0 0;
+  font-weight: bold;
+}
+
+/* Technical Skills */
+.skills-grid {
+  display: grid;
+  gap: 0.5rem;
+}
+
+.skill-row {
+  display: flex;
+  font-size: 0.9rem;
+}
+
+.skill-label {
+  font-weight: bold;
+  min-width: 180px;
+  color: #000;
+}
+
+.skill-list {
+  color: #555;
+}
+
+/* Projects */
+.project {
+  margin-bottom: 1rem;
+}
+
+.project-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  margin-bottom: 0.3rem;
+}
+
+.project-title {
+  font-size: 1rem;
+  font-weight: bold;
+  margin: 0;
+  color: #000;
+}
+
+.project-date {
+  font-size: 0.9rem;
+  color: #666;
+  margin: 0;
+}
+
+.project-tech {
+  font-size: 0.85rem;
+  margin: 0.2rem 0;
+  color: #555;
+}
+
+.project-description {
+  font-size: 0.9rem;
+  margin: 0;
+  line-height: 1.5;
+  text-align: justify;
+}
+
+/* Certifications */
+.certifications-list {
+  display: grid;
+  gap: 0.4rem;
+}
+
+.cert {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.9rem;
+}
+
+.cert-name {
+  font-weight: bold;
+  color: #000;
+}
+
+.cert-issuer {
+  color: #555;
+  text-align: right;
+}
+
+/* Print Styles */
+@media print {
+  .resume-container {
+    background: white;
+    padding: 0;
+  }
+
+  .resume-actions {
+    display: none;
+  }
+
+  .resume-page {
+    box-shadow: none;
+    margin: 0;
+    padding: 0;
+  }
+}
+
+/* Mobile Responsive */
+@media (max-width: 768px) {
+  .resume-container {
+    padding: 1rem;
+  }
+
+  .resume-page {
+    padding: 1.5rem;
+  }
+
+  .name {
+    font-size: 1.8rem;
+  }
+
+  .contact-details {
+    flex-direction: column;
+    gap: 0.5rem;
+  }
+
+  .job-header,
+  .education-header,
+  .project-header {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .education-right {
+    text-align: left;
+  }
+
+  .cert {
+    flex-direction: column;
+  }
+
+  .cert-issuer {
+    text-align: left;
+  }
+
+  .skill-row {
+    flex-direction: column;
+  }
+
+  .skill-label {
+    min-width: auto;
+    margin-bottom: 0.2rem;
+  }
+}
