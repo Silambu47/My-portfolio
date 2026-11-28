@@ -1,23 +1,27 @@
 {
   "files": {
-    "main.css": "/My-portfolio/static/css/main.27ab43c2.css",
-    "main.js": "/My-portfolio/static/js/main.5f342115.js",
+    "main.css": "/My-portfolio/static/css/main.0e63ebac.css",
+    "main.js": "/My-portfolio/static/js/main.6120b819.js",
     "static/js/453.55b13b6f.chunk.js": "/My-portfolio/static/js/453.55b13b6f.chunk.js",
-    "static/media/logos.png": "/My-portfolio/static/media/logos.7acc2a3055d75c3f5acc.png",
-    "static/media/bk1.png": "/My-portfolio/static/media/bk1.d1b1a1e069e091a8fa57.png",
-    "static/media/logo4.png": "/My-portfolio/static/media/logo4.194e9429498a9aaff6ba.png",
-    "static/media/logo3.png": "/My-portfolio/static/media/logo3.6b14f31f4ffeb7da8766.png",
-    "static/media/logo1.png": "/My-portfolio/static/media/logo1.cecdb0876ee861a316ce.png",
-    "static/media/logo2.png": "/My-portfolio/static/media/logo2.f5a08bac751f0ae8ee54.png",
-    "static/media/bk2.jpg": "/My-portfolio/static/media/bk2.bda5aa0df813d8db7889.jpg",
-    "static/media/document.pdf": "/My-portfolio/static/media/document.6e40cac9b41164c78e4f.pdf",
+    "static/media/profile_img.png": "/My-portfolio/static/media/profile_img.827ee72929c8fbad44a0.png",
+    "static/media/Profile_DP.png": "/My-portfolio/static/media/Profile_DP.650c619ed38f0fafb481.png",
+    "static/media/Login-Page.png": "/My-portfolio/static/media/Login-Page.a5c90e0fa86773a18b84.png",
+    "static/media/homepage.png": "/My-portfolio/static/media/homepage.72dfccf1e09c5d5f1735.png",
+    "static/media/Silambarasan_T_FrontEnd_Dev.pdf": "/My-portfolio/static/media/Silambarasan_T_FrontEnd_Dev.900b569aec41f7b35042.pdf",
+    "static/media/contact.png": "/My-portfolio/static/media/contact.900fff450bc8da138439.png",
+    "static/media/skills.png": "/My-portfolio/static/media/skills.fa957be4f8ac611dad74.png",
+    "static/media/Student-settings.png": "/My-portfolio/static/media/Student-settings.afb5fb5a49e673bf368f.png",
+    "static/media/Import-audit-log.png": "/My-portfolio/static/media/Import-audit-log.5db7456a6e1452852d7d.png",
+    "static/media/Fee-Settings.png": "/My-portfolio/static/media/Fee-Settings.8503da51b900c0bd3651.png",
+    "static/media/mobileview.png": "/My-portfolio/static/media/mobileview.cdcd3b431ad154f3ba49.png",
+    "static/media/import.png": "/My-portfolio/static/media/import.8484499adbda37d65ab7.png",
     "index.html": "/My-portfolio/index.html",
-    "main.27ab43c2.css.map": "/My-portfolio/static/css/main.27ab43c2.css.map",
-    "main.5f342115.js.map": "/My-portfolio/static/js/main.5f342115.js.map",
+    "main.0e63ebac.css.map": "/My-portfolio/static/css/main.0e63ebac.css.map",
+    "main.6120b819.js.map": "/My-portfolio/static/js/main.6120b819.js.map",
     "453.55b13b6f.chunk.js.map": "/My-portfolio/static/js/453.55b13b6f.chunk.js.map"
   },
   "entrypoints": [
-    "static/css/main.27ab43c2.css",
-    "static/js/main.5f342115.js"
+    "static/css/main.0e63ebac.css",
+    "static/js/main.6120b819.js"
   ]
 }
