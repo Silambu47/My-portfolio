@@ -6,6 +6,45 @@ import CodeIcon from '@mui/icons-material/Code';
 import CalendarTodayIcon from '@mui/icons-material/CalendarToday';
 import BusinessIcon from '@mui/icons-material/Business';
 import VisibilityIcon from '@mui/icons-material/Visibility';
+import {
+  SiReact, SiNodedotjs, SiMongodb, SiStripe, SiVuedotjs, SiFirebase, SiTailwindcss,
+  SiTypescript, SiNextdotjs, SiContentful, SiChartdotjs, SiMui, SiExpress, SiPython,
+  SiFlask, SiPostgresql, SiD3Dotjs, SiSpringboot, SiMysql, SiRedis, SiAngular
+} from 'react-icons/si';
+
+const TECH_ICONS = {
+  'React': SiReact,
+  'Node.js': SiNodedotjs,
+  'MongoDB': SiMongodb,
+  'Stripe': SiStripe,
+  'Vue.js': SiVuedotjs,
+  'Firebase': SiFirebase,
+  'Tailwind CSS': SiTailwindcss,
+  'TypeScript': SiTypescript,
+  'Next.js': SiNextdotjs,
+  'Contentful': SiContentful,
+  'Chart.js': SiChartdotjs,
+  'Material-UI': SiMui,
+  'Express': SiExpress,
+  'Python': SiPython,
+  'Flask': SiFlask,
+  'PostgreSQL': SiPostgresql,
+  'D3.js': SiD3Dotjs,
+  'Spring Boot': SiSpringboot,
+  'MySQL': SiMysql,
+  'Redis': SiRedis,
+  'Angular': SiAngular,
+};
+
+const renderTech = (tech) => {
+  const Icon = TECH_ICONS[tech];
+  return (
+    <>
+      {Icon && <Icon className="tech-icon" aria-hidden="true" />}
+      <span>{tech}</span>
+    </>
+  );
+};
 
 const ProjectTable = ({ onClose }) => {
   const [filter, setFilter] = useState('all');
@@ -161,7 +200,7 @@ const ProjectTable = ({ onClose }) => {
                   <div className="project-cell tech-cell">
                     <div className="tech-container">
                       {project.builtWith.slice(0, 3).map((tech, i) => (
-                        <span key={i} className="tech-badge">{tech}</span>
+                        <span key={i} className="tech-chip">{renderTech(tech)}</span>
                       ))}
                       {project.builtWith.length > 3 && (
                         <span className="tech-more">+{project.builtWith.length - 3}</span>
@@ -218,7 +257,7 @@ const ProjectTable = ({ onClose }) => {
                   
                   <div className="card-tech">
                     {project.builtWith.map((tech, i) => (
-                      <span key={i} className="tech-badge mobile">{tech}</span>
+                      <span key={i} className="tech-chip mobile">{renderTech(tech)}</span>
                     ))}
                   </div>
                   

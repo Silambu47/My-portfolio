@@ -1,284 +1,255 @@
 import React, { useState, useEffect } from "react";
 import emailjs from "emailjs-com";
 import "./Contact.css";
-import { FaGithub, FaLinkedin, FaTwitter, FaInstagram, FaMapMarkerAlt, FaEnvelope, FaPhone, FaPaperPlane, FaUser } from "react-icons/fa";
+import {
+  FaEnvelope,
+  FaMapMarkerAlt,
+  FaPaperPlane,
+  FaUser,
+  FaWhatsapp,
+  FaLinkedin,
+} from "react-icons/fa";
 
 const Contactinfo = () => {
-  const [formData, setFormData] = useState({
-    name: "",
-    email: "",
-    message: "",
-  });
-
+  const [formData, setFormData] = useState({ name: "", email: "", message: "" });
   const [showPopup, setShowPopup] = useState(false);
   const [popupMessage, setPopupMessage] = useState("");
   const [popupType, setPopupType] = useState("");
   const [isLoading, setIsLoading] = useState(false);
-  const [isVisible, setIsVisible] = useState(false);
   const [formErrors, setFormErrors] = useState({});
 
   useEffect(() => {
-    setIsVisible(true);
-    // Initialize EmailJS
-    emailjs.init("WywEyt1PfPkzRE8qm");
+    emailjs.init("kIjok76CBsb4t9sXS");
   }, []);
 
   const handleChange = (e) => {
-    setFormData({
-      ...formData,
-      [e.target.name]: e.target.value,
-    });
-    // Clear error when user starts typing
+    setFormData({ ...formData, [e.target.name]: e.target.value });
     if (formErrors[e.target.name]) {
-      setFormErrors({
-        ...formErrors,
-        [e.target.name]: "",
-      });
+      setFormErrors({ ...formErrors, [e.target.name]: "" });
     }
   };
 
   const validateForm = () => {
     const errors = {};
-
-    if (!formData.name.trim()) {
-      errors.name = "Name is required";
-    }
-
-    if (!formData.email.trim()) {
-      errors.email = "Email is required";
-    } else if (!/\S+@\S+\.\S+/.test(formData.email)) {
-      errors.email = "Email is invalid";
-    }
-
-    if (!formData.message.trim()) {
-      errors.message = "Message is required";
-    } else if (formData.message.trim().length < 10) {
-      errors.message = "Message must be at least 10 characters";
-    }
-
+    if (!formData.name.trim()) errors.name = "Name is required";
+    if (!formData.email.trim()) errors.email = "Email is required";
+    else if (!/\S+@\S+\.\S+/.test(formData.email)) errors.email = "Email is invalid";
+    if (!formData.message.trim()) errors.message = "Message is required";
+    else if (formData.message.trim().length < 10) errors.message = "Message must be at least 10 characters";
     setFormErrors(errors);
     return Object.keys(errors).length === 0;
   };
 
   const sendEmail = (e) => {
     e.preventDefault();
-
-    if (!validateForm()) {
-      return;
-    }
-
+    if (!validateForm()) return;
     setIsLoading(true);
 
     const templateParams = {
-      from_name: formData.name,
-      from_email: formData.email,
+      name: formData.name,
+      email: formData.email,
       message: formData.message,
-      to_name: "Silambu",
-      to_email: "silambukural13@gmail.com",
+      subject: "New message from " + formData.name,
+      time: new Date().toLocaleString(),
+      to_email: "silambukural13@gmail.com"
     };
 
     emailjs
-      .send(
-        "service_rmvjah9",
-        "template_mdd9kxu",
-        templateParams,
-        "WywEyt1PfPkzRE8qm"
-      )
-      .then((response) => {
-        console.log("SUCCESS!", response.status, response.text);
-        setPopupMessage(
-          "🎉 Thank you for reaching out! I'll get back to you within 24 hours."
-        );
+      .send("service_c7s01xg", "template_ey1f4zh", templateParams, "kIjok76CBsb4t9sXS")
+      .then(() => {
+        setPopupMessage("Thank you for reaching out! I'll get back to you within 24 hours.");
         setPopupType("success");
         setShowPopup(true);
-        setFormData({
-          name: "",
-          email: "",
-          message: "",
-        });
+        setFormData({ name: "", email: "", message: "" });
         setFormErrors({});
+        
+        // Auto close popup after 3 seconds
+        setTimeout(() => {
+          setShowPopup(false);
+        }, 3000);
       })
-      .catch((err) => {
-        console.error("FAILED...", err);
-        setPopupMessage(
-          "❌ Oops! Something went wrong. Please try again or contact me directly at silambukural13@gmail.com"
-        );
+      .catch(() => {
+        setPopupMessage("Something went wrong. Please try again or email me directly.");
         setPopupType("error");
         setShowPopup(true);
       })
-      .finally(() => {
-        setIsLoading(false);
-      });
-  };
-
-  const closePopup = () => {
-    setShowPopup(false);
+      .finally(() => setIsLoading(false));
   };
 
   return (
-    <div className={`contact ${isVisible ? 'fade-in' : ''}`}>
-      {/* Background with overlay */}
-      <div className="contact-background">
-        <div className="background-overlay"></div>
-      </div>
-
-      <div className="contact-container">
-        {/* Main Title */}
-        <div className="contact-header">
-          <h1 className="main-title">SYNC PORTAL</h1>
+    <section className="ct-section">
+      <div className="ct-container">
+        {/* Section Header */}
+        <div className="ct-header">
+          <span className="ct-badge">Contact</span>
+          <h2 className="ct-title">
+            Let's <span className="ct-gradient-text">Connect</span>
+          </h2>
+          <p className="ct-subtitle">
+            Have a project in mind or want to collaborate? Drop me a message.
+          </p>
         </div>
 
-        <div className="contact-content">
-          {/* Left Section - Contact Form */}
-          <div className="contact-form-section">
-            <div className="form-container">
-              <h2 className="form-title">GET IN TOUCH</h2>
-              
-              <form className="contact-form" onSubmit={sendEmail}>
-                <div className="form-group">
-                  <div className="input-wrapper">
-                    <FaUser className="input-icon" />
-                    <input
-                      type="text"
-                      name="name"
-                      value={formData.name}
-                      onChange={handleChange}
-                      placeholder="Username"
-                      className={formErrors.name ? 'error' : ''}
-                    />
-                  </div>
-                  {formErrors.name && <span className="error-message">{formErrors.name}</span>}
+        <div className="ct-grid">
+          {/* Left — Form */}
+          <div className="ct-form-card">
+            <form className="ct-form" onSubmit={sendEmail}>
+              <div className="ct-field">
+                <label className="ct-label">Your Name</label>
+                <div className="ct-input-wrap">
+                  <FaUser className="ct-input-icon" />
+                  <input
+                    type="text"
+                    name="name"
+                    value={formData.name}
+                    onChange={handleChange}
+                    placeholder="John Doe"
+                    className={formErrors.name ? "ct-input ct-input-error" : "ct-input"}
+                  />
                 </div>
+                {formErrors.name && <span className="ct-error">{formErrors.name}</span>}
+              </div>
 
-                <div className="form-group">
-                  <div className="input-wrapper">
-                    <FaEnvelope className="input-icon" />
-                    <input
-                      type="email"
-                      name="email"
-                      value={formData.email}
-                      onChange={handleChange}
-                      placeholder="Youremail@email.com"
-                      className={formErrors.email ? 'error' : ''}
-                    />
-                  </div>
-                  {formErrors.email && <span className="error-message">{formErrors.email}</span>}
+              <div className="ct-field">
+                <label className="ct-label">Email Address</label>
+                <div className="ct-input-wrap">
+                  <FaEnvelope className="ct-input-icon" />
+                  <input
+                    type="email"
+                    name="email"
+                    value={formData.email}
+                    onChange={handleChange}
+                    placeholder="you@example.com"
+                    className={formErrors.email ? "ct-input ct-input-error" : "ct-input"}
+                  />
                 </div>
+                {formErrors.email && <span className="ct-error">{formErrors.email}</span>}
+              </div>
 
-                <div className="form-group">
-                  <div className="textarea-wrapper">
-                    <textarea
-                      name="message"
-                      value={formData.message}
-                      onChange={handleChange}
-                      placeholder="Your Message"
-                      rows="6"
-                      className={formErrors.message ? 'error' : ''}
-                    />
-                  </div>
-                  {formErrors.message && <span className="error-message">{formErrors.message}</span>}
-                </div>
+              <div className="ct-field">
+                <label className="ct-label">Message</label>
+                <textarea
+                  name="message"
+                  value={formData.message}
+                  onChange={handleChange}
+                  placeholder="Tell me about your project..."
+                  rows="5"
+                  className={formErrors.message ? "ct-textarea ct-input-error" : "ct-textarea"}
+                />
+                {formErrors.message && <span className="ct-error">{formErrors.message}</span>}
+              </div>
 
-                <button
-                  type="submit"
-                  className={`submit-btn ${isLoading ? 'loading' : ''}`}
-                  disabled={isLoading}
-                >
-                  {isLoading ? (
-                    <>
-                      <div className="spinner"></div>
-                      <span>Sending...</span>
-                    </>
-                  ) : (
-                    <>
-                      <FaPaperPlane className="btn-icon" />
-                    </>
-                  )}
-                </button>
-              </form>
-            </div>
+              <button
+                type="submit"
+                className={`ct-submit ${isLoading ? "ct-submit-loading" : ""}`}
+                disabled={isLoading}
+              >
+                {isLoading ? (
+                  <>
+                    <span className="ct-spinner" />
+                    Sending...
+                  </>
+                ) : (
+                  <>
+                    Send Message
+                    <FaPaperPlane />
+                  </>
+                )}
+              </button>
+            </form>
           </div>
 
-          {/* Right Section - Location & Social */}
-          <div className="contact-info-section">
-            {/* Location Card */}
-            <div className="location-card">
-              <div className="location-header">
-                <h3>LOCATE US</h3>
+          {/* Right — Info Cards */}
+          <div className="ct-info">
+            {/* Map */}
+            <div className="ct-map-card">
+              <div className="ct-map-header">
+                <FaMapMarkerAlt />
+                <span>Location</span>
               </div>
-              
-              <div className="map-container">
+              <div className="ct-map-wrap">
                 <iframe
-                  src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d248849.56865693654!2d80.07373311858407!3d13.08267!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3a5265ea4f7d3361%3A0x6e61a70b6863d433!2sChennai%2C%20Tamil%20Nadu!5e0!3m2!1sen!2sin!4v1698765432100!5m2!1sen!2sin"
+                  src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3888.5!2d80.2083087!3d12.9771019!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3a525d9260bc6d35%3A0x3d2fdd35036385bb!2sSterling%20Sri%20Vedasri%20Apartments!5e0!3m2!1sen!2sin!4v1698765432100!5m2!1sen!2sin"
                   width="100%"
-                  height="200"
+                  height="180"
                   style={{ border: 0 }}
                   allowFullScreen=""
                   loading="lazy"
                   referrerPolicy="no-referrer-when-downgrade"
-                  title="Chennai Location Map"
-                ></iframe>
+                  title="Chennai Location"
+                />
               </div>
+              <p className="ct-map-label">Chennai, Tamil Nadu, India</p>
+            </div>
 
-              <div className="location-details">
-                <div className="location-info">
-                  <p className="address">CHENNAI, TAMIL NADU</p>
-                  <p className="address-detail">INDIA</p>
-                  <p className="phone">+91 XXX XXX XXXX</p>
-                  <p className="email">silambukural13@gmail.com</p>
-                </div>
+            <div className="ct-info-card">
+              <div className="ct-info-icon">
+                <FaEnvelope />
+              </div>
+              <div>
+                <h4 className="ct-info-title">Email</h4>
+                <a href="mailto:silambukural13@gmail.com" className="ct-info-link">
+                  silambukural13@gmail.com
+                </a>
               </div>
             </div>
 
-            {/* Social Links */}
-            <div className="social-section">
-              <h3 className="social-title">CATCH ON SOCIAL</h3>
-              <div className="social-links">
-                <a href="#" className="social-icon facebook">
-                  <span>f</span>
-                </a>
-                <a href="#" className="social-icon twitter">
-                  <FaTwitter />
-                </a>
-                <a href="#" className="social-icon dribbble">
-                  <span>●</span>
-                </a>
-                <a href="#" className="social-icon linkedin">
-                  <FaLinkedin />
+            <div className="ct-info-card">
+              <div className="ct-info-icon">
+                <FaWhatsapp color="#25D366" />
+              </div>
+              <div>
+                <h4 className="ct-info-title">WhatsApp</h4>
+                <a
+                  href="https://wa.me/919751782017"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="ct-info-link"
+                >
+                  Chat on WhatsApp
                 </a>
               </div>
             </div>
+
+            <div className="ct-info-card">
+              <div className="ct-info-icon">
+                <FaLinkedin color="#0A66C2" />
+              </div>
+              <div>
+                <h4 className="ct-info-title">LinkedIn</h4>
+                <a
+                  href="https://www.linkedin.com/in/silambukural/"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="ct-info-link"
+                >
+                  View profile
+                </a>
+              </div>
+            </div>
+
           </div>
-        </div>
-
-        {/* Footer */}
-        <div className="contact-footer">
-          <p>© 2025 Contact Approach Form . All rights reserved | Design by <span className="highlight">Silambarasan</span></p>
         </div>
       </div>
 
       {/* Popup */}
       {showPopup && (
-        <div className="popup-overlay" onClick={closePopup}>
-          <div className={`popup-content ${popupType}`} onClick={(e) => e.stopPropagation()}>
-            <div className="popup-header">
-              <div className={`popup-icon ${popupType}`}>
-                {popupType === 'success' ? '✓' : '✕'}
-              </div>
+        <div className="ct-popup-overlay" onClick={() => setShowPopup(false)}>
+          <div className={`ct-popup ${popupType}`} onClick={(e) => e.stopPropagation()}>
+            <div className={`ct-popup-icon ${popupType}`}>
+              {popupType === "success" ? "✓" : "✕"}
             </div>
-            <div className="popup-body">
-              <h3>{popupType === 'success' ? 'Message Sent Successfully!' : 'Oops! Something went wrong'}</h3>
-              <p>{popupMessage}</p>
-            </div>
-            <div className="popup-footer">
-              <button onClick={closePopup} className="popup-btn">
-                Close
-              </button>
-            </div>
+            <h3 className="ct-popup-title">
+              {popupType === "success" ? "Message Sent!" : "Something Went Wrong"}
+            </h3>
+            <p className="ct-popup-text">{popupMessage}</p>
+            <button onClick={() => setShowPopup(false)} className="ct-popup-btn">
+              Close
+            </button>
           </div>
         </div>
       )}
-    </div>
+    </section>
   );
 };
 

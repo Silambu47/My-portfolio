@@ -1,58 +1,50 @@
 import React, { useEffect, useState, useRef, useCallback } from "react";
-import HomeIcon from "@mui/icons-material/Home";
-import PersonIcon from "@mui/icons-material/Person";
-import WorkIcon from "@mui/icons-material/Work";
-import EmailIcon from "@mui/icons-material/Email";
-import { FaBars, FaTimes } from "react-icons/fa";
-import BK2 from "../images/bk2.jpg";
-import LogoImg from "../images/logo1.png";
+import profileImage from "../images/Profile_DP.png";
+import { FaBars, FaTimes, FaGithub, FaLinkedin, FaInstagram } from "react-icons/fa";
+import { SiGmail } from "react-icons/si";
+import { HiHome, HiUser, HiCode, HiBriefcase, HiMail } from "react-icons/hi";
 import "./sidebar.css";
-import Logos from "../images/logos.png";
 
 const navItems = [
-  { id: "home", path: "#home", label: "Home", icon: <HomeIcon /> },
-  { id: "about-me", path: "#about-me", label: "About Me", icon: <PersonIcon /> },
-  { id: "project", path: "#project", label: "Projects", icon: <WorkIcon /> },
-  { id: "experience", path: "#experience", label: "Experience", icon: <WorkIcon /> },
-  { id: "contact", path: "#contact", label: "Contact", icon: <EmailIcon /> },
+  { id: "home", path: "#home", label: "Home", icon: <HiHome /> },
+  { id: "about-me", path: "#about-me", label: "About", icon: <HiUser /> },
+  { id: "project", path: "#project", label: "Projects", icon: <HiCode /> },
+  { id: "experience", path: "#experience", label: "Experience", icon: <HiBriefcase /> },
+  { id: "contact", path: "#contact", label: "Contact", icon: <HiMail /> },
 ];
 
-const Sidebar = ({ theme = "dark", activeSection, toggleTheme, open: openProp, setOpen: setOpenProp }) => {
+const socialLinks = [
+  { icon: <FaGithub color="#FFFFFF" />, href: "https://github.com/Silambutamizhl", label: "GitHub" },
+  { icon: <FaLinkedin color="#0A66C2" />, href: "https://www.linkedin.com/in/silambukural/", label: "LinkedIn" },
+  { icon: <FaInstagram color="#E4405F" />, href: "https://www.instagram.com/Silambutamizhi", label: "Instagram" },
+  { icon: <SiGmail color="#EA4335" />, href: "mailto:silambukural13@gmail.com", label: "Email" },
+];
+
+const Sidebar = ({ activeSection, setActiveSection, open: openProp, setOpen: setOpenProp }) => {
   const [isMobile, setIsMobile] = useState(false);
-  // If not controlled by parent, maintain our own open state
   const [internalOpen, setInternalOpen] = useState(false);
-  const open = typeof openProp === 'boolean' ? openProp : internalOpen;
+  const open = typeof openProp === "boolean" ? openProp : internalOpen;
   const setOpen = setOpenProp || setInternalOpen;
   const ref = useRef(null);
 
-  // Detect mobile
   useEffect(() => {
     const mq = window.matchMedia("(max-width: 768px)");
     const apply = (e) => {
       setIsMobile(e.matches);
-      // Set initial state: closed on mobile, open on desktop
-      if (e.matches) {
-        setOpen(false); // closed on mobile
-      } else {
-        setOpen(true); // open on desktop
-      }
+      setOpen(!e.matches);
     };
     apply(mq);
     mq.addEventListener("change", apply);
     return () => mq.removeEventListener("change", apply);
   }, [setOpen]);
 
-  // No top menu title on mobile
-
-  // ESC closes when mobile & open
   useEffect(() => {
     if (!(isMobile && open)) return;
     const onKey = (e) => { if (e.key === "Escape") setOpen(false); };
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
-  }, [isMobile, open]);
+  }, [isMobile, open, setOpen]);
 
-  // Lock body scroll when mobile & open
   useEffect(() => {
     if (isMobile && open) {
       const orig = document.body.style.overflow;
@@ -61,102 +53,63 @@ const Sidebar = ({ theme = "dark", activeSection, toggleTheme, open: openProp, s
     }
   }, [isMobile, open]);
 
-  const handleToggle = useCallback(() => {
-    setOpen(o => !o);
-  }, []);
-
-  const handleNavClick = (e, path) => {
+  const handleNavClick = useCallback((e, path) => {
     e.preventDefault();
     const el = document.querySelector(path);
     if (el) el.scrollIntoView({ behavior: "smooth" });
     window.history.replaceState(null, "", path);
     if (isMobile) setOpen(false);
-  };
+  }, [isMobile, setOpen]);
 
-  const classes = [
-    "sidebar",
-    isMobile ? "mobile" : "desktop",
-    open ? "open" : "closed",
-    theme
-  ].join(" ");
+  const classes = ["sidebar-v2", isMobile ? "mobile" : "desktop", open ? "open" : "closed"].join(" ");
 
   return (
     <>
-      {/* Mobile topbar with logo (left) and menu button (right) */}
       {isMobile && (
-        <div className="mobile-topbar">
-          <div className="mobile-topbar__logo">
-            <img src={LogoImg} alt="Logo" onError={(e) => { e.currentTarget.src = Logos; e.currentTarget.onerror = null; }} />
-          </div>
-          <button className="mobile-topbar__menu" aria-label={open ? "Close menu" : "Open menu"} onClick={() => setOpen(o => !o)}>
+        <div className="mobile-topbar-v2">
+          <span className="topbar-name">Silambarasan</span>
+          <button className="topbar-toggle" aria-label={open ? "Close menu" : "Open menu"} onClick={() => setOpen((o) => !o)}>
             {open ? <FaTimes /> : <FaBars />}
           </button>
         </div>
       )}
-      {isMobile && open && (
-        <div className="sidebar-overlay" onClick={() => setOpen(false)} />
-      )}
 
-      <aside
-        ref={ref}
-        className={classes}
-        aria-label="Site navigation"
-        aria-expanded={open}
-      >
-        {/* Only show sidebar toggle button on desktop */}
-        {!isMobile && (
-          <div className="sidebar-header">
-            <button
-              type="button"
-              className="sidebar-toggle-btn"
-              aria-label={open ? "Collapse menu" : "Expand menu"}
-              aria-expanded={open}
-              onClick={handleToggle}
-            >
-              {open ? <FaTimes /> : <FaBars />}
-            </button>
+      {isMobile && open && <div className="sidebar-overlay-v2" onClick={() => setOpen(false)} />}
+
+      <aside ref={ref} className={classes} aria-label="Navigation">
+        <div className="sb-profile">
+          <div className="sb-avatar">
+            <img src={profileImage} alt="Silambarasan T" />
+            <span className="sb-status-dot" />
           </div>
-        )}
+          <h2 className="sb-name">Silambarasan</h2>
+          <span className="sb-role">Full Stack Developer</span>
+        </div>
 
-        <div className="sidebar-scrollable">
-          {open && (
-            <>
-              {/* Only show profile block on desktop */}
-              {!isMobile && (
-                <div className="profile-block">
-                  <div className="profile-image-large">
-                    <img src={BK2} alt="Profile" />
-                  </div>
-                  <h2 className="profile-name">ST</h2>
-                  <span className="profile-status">Available for work</span>
-                </div>
-              )}
-              <nav className="nav-links">
-                {navItems.map((item, i) => (
-                  <a
-                    key={item.id}
-                    href={item.path}
-                    className={`nav-item${activeSection === item.id ? " active" : ""}`}
-                    onClick={e => handleNavClick(e, item.path)}
-                    style={{ animationDelay: `${i * 0.06}s` }}
-                    aria-current={activeSection === item.id ? "page" : undefined}
-                  >
-                    <div className="nav-icon">{item.icon}</div>
-                    <span className="nav-label">{item.label}</span>
-                  </a>
-                ))}
-              </nav>
-              <div className="sidebar-footer">
-                <button
-                  type="button"
-                  className="theme-toggle-btn"
-                  onClick={toggleTheme}
-                >
-                  {theme === "dark" ? "Light Theme" : "Dark Theme"}
-                </button>
-              </div>
-            </>
-          )}
+        <nav className="sb-nav">
+          {navItems.map((item) => (
+            <a
+              key={item.id}
+              href={item.path}
+              className={`sb-nav-item${activeSection === item.id ? " active" : ""}`}
+              onClick={(e) => handleNavClick(e, item.path)}
+              aria-current={activeSection === item.id ? "page" : undefined}
+            >
+              <span className="sb-nav-icon">{item.icon}</span>
+              <span className="sb-nav-label">{item.label}</span>
+            </a>
+          ))}
+        </nav>
+
+        <div className="sb-footer">
+          <div className="sb-socials">
+            {socialLinks.map((s) => (
+              <a key={s.label} href={s.href} className="sb-social-link" target="_blank" rel="noopener noreferrer" aria-label={s.label}>
+                {s.icon}
+              </a>
+            ))}
+          </div>
+          <span className="sb-copyright">&copy; 2026 ST</span>
         </div>
       </aside>
     </>

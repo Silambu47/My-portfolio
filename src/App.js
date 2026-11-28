@@ -21,7 +21,7 @@ function App() {
     <Router>
       <div>
         <Sidebar activeSection={activeSection} setActiveSection={setActiveSection} open={sidebarOpen} setOpen={setSidebarOpen} />
-        <Navbar />
+        <Navbar activeSection={activeSection} setActiveSection={setActiveSection} />
         <Routes>
           <Route path="/About-Me" element={<AboutMe />} />
           <Route path="/Viewtablemat" element={<ProjectTable />} />

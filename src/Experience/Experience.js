@@ -1,137 +1,172 @@
-import { useState, useEffect, useRef } from "react";
-import { gsap } from "gsap";
-import { ScrollTrigger } from "gsap/ScrollTrigger";
+import { useState, useRef } from 'react';
 import './ExperienceComponent.css';
-
-gsap.registerPlugin(ScrollTrigger);
 
 function Experience1() {
     const [experiences] = useState([
         {
             id: 1,
-            title: 'Senior Frontend Developer',
-            company: 'Tech Solutions Inc.',
-            duration: '2022 - Present',
-            location: 'Remote',
-            description: 'Leading frontend development for enterprise applications using React, TypeScript, and modern web technologies. Collaborated with cross-functional teams to deliver scalable solutions.',
-            technologies: ['React', 'TypeScript', 'Next.js', 'Tailwind CSS', 'GraphQL'],
+            title: 'Software Engineer – Frontend (Angular)',
+            company: 'PowerSchool India',
+            duration: '2024 - Present',
+            location: 'Chennai, Tamil Nadu',
+            description:
+                'Developing and maintaining enterprise Angular applications for school education management, including Fee Portal and Admission Management systems.',
+            technologies: [
+                'Angular',
+                'TypeScript',
+                'JavaScript',
+                'Angular Material',
+                'Reactive Forms',
+                'RxJS',
+                'REST APIs',
+                'SCSS',
+                'Webpack Module Federation',
+                'ExcelJS',
+                'Git',
+                'Jira'
+            ],
             achievements: [
-                'Improved application performance by 40%',
-                'Led a team of 5 frontend developers',
-                'Implemented responsive design system'
+                'Developed and maintained the School Admission Management module covering enquiry, registration, follow-up, payments, settlements, and reporting',
+                'Built reusable Angular components and Reactive Forms with dynamic validations, searchable tables, filtering, pagination, and bulk-selection',
+                'Integrated REST APIs for student records, admission settings, payments, settlements, fee management, and reports',
+                'Implemented configurable admission stages, workflows, quotas, fee settings, and academic-year settings',
+                'Developed admission dashboards and reports with Excel/PDF export functionality',
+                'Built communication workflows and templates supporting Email, SMS, WhatsApp, and Voice notifications',
+                'Developed and maintained the Fee Portal covering fee configuration, student fee mapping, collection, direct billing, certificates, alerts, and reporting',
+                'Contributed to a microfrontend architecture using Webpack Module Federation',
+                'Implemented Excel report generation and export using ExcelJS',
+                'Improved application performance and modularity using lazy-loaded routing, reusable components, and OnPush change detection',
+                'Collaborated with backend, QA, UI/UX, and business teams to troubleshoot issues and deliver production-ready enhancements'
             ]
         },
         {
             id: 2,
-            title: 'Frontend Developer',
-            company: 'Innovation Labs',
-            duration: '2020 - 2022',
-            location: 'San Francisco, CA',
-            description: 'Developed and maintained full-stack web applications. Built RESTful APIs and worked with databases to create comprehensive digital solutions.',
-            technologies: ['Angular', 'JavaScript', 'HTML', 'CSS', 'PHP', 'SQL', 'React'],
+            title: 'Associate Trainee – Frontend Developer (Angular)',
+            company: 'Jaruls Software Solutions',
+            duration: 'Dec 2022 - 2024',
+            location: 'Chennai, Tamil Nadu',
+            description:
+                'Started my professional software development career working on Angular-based web application modules and building a strong foundation in frontend development.',
+            technologies: [
+                'Angular',
+                'TypeScript',
+                'JavaScript',
+                'HTML5',
+                'CSS3',
+                'Bootstrap',
+                'REST APIs',
+                'Git'
+            ],
             achievements: [
-                'Built 15+ web applications from scratch',
-                'Reduced server response time by 60%',
-                'Implemented CI/CD pipelines'
-            ]
-        },
-        {
-            id: 3,
-            title: 'Frontend Developer',
-            company: 'StartupXYZ',
-            duration: '2018 - 2020',
-            location: 'New York, NY',
-            description: 'Created responsive user interfaces and collaborated with design teams. Focused on user experience optimization and modern frontend frameworks.',
-            technologies: ['JavaScript', 'Vue.js', 'Sass', 'Webpack', 'Firebase'],
-            achievements: [
-                'Increased user engagement by 35%',
-                'Optimized loading speed by 50%',
-                'Mentored 3 junior developers'
+                'Developed and enhanced Angular-based web application modules using TypeScript, JavaScript, HTML5, CSS3, and Bootstrap',
+                'Built reusable UI components and responsive interfaces based on functional and business requirements',
+                'Integrated REST APIs and implemented form validation, routing, and data-driven UI workflows',
+                'Worked on responsive frontend development and cross-browser compatible interfaces',
+                'Collaborated with senior developers and cross-functional teams to troubleshoot issues and deliver application features',
+                'Gained hands-on experience with Git-based development workflows and frontend application maintenance'
             ]
         }
     ]);
 
     const experienceRef = useRef(null);
 
-    useEffect(() => {
-        // Scroll-triggered animations
-        gsap.fromTo(".experience-card",
-            {
-                opacity: 0,
-                y: 60,
-                scale: 0.9
-            },
-            {
-                opacity: 1,
-                y: 0,
-                scale: 1,
-                duration: 0.8,
-                stagger: 0.2,
-                ease: "power3.out",
-                scrollTrigger: {
-                    trigger: ".experience-grid",
-                    start: "top 80%",
-                    toggleActions: "play none none reverse"
-                }
-            }
-        );
-    }, []);
-
     return (
-        <div className="experiencepage" id="experience" ref={experienceRef}>
+        <div
+            className="experiencepage"
+            id="experience"
+            ref={experienceRef}
+        >
             <div className="experience-container">
+
                 {/* Header */}
                 <div className="experience-header">
                     <span className="section-badge">
                         💼 Experience
                     </span>
+
                     <h2 className="section-title">
-                        Professional <span className="title-highlight">Experience</span>
+                        Professional{' '}
+                        <span className="title-highlight">
+                            Experience
+                        </span>
                     </h2>
+
                     <p className="section-description">
-                        My journey in software development and the roles that shaped my expertise.
+                        My journey in software development and the experience
+                        I have gained building enterprise frontend applications.
                     </p>
                 </div>
 
                 {/* Experience Grid */}
                 <div className="experience-grid">
                     {experiences.map((experience) => (
-                        <div key={experience.id} className="experience-card">
+                        <div
+                            key={experience.id}
+                            className="experience-card"
+                        >
                             <div className="card-header">
                                 <div className="role-info">
-                                    <h3 className="role-title">{experience.title}</h3>
+                                    <h3 className="role-title">
+                                        {experience.title}
+                                    </h3>
+
                                     <div className="company-info">
-                                        <span className="company-name">{experience.company}</span>
-                                        <span className="location">{experience.location}</span>
+                                        <span className="company-name">
+                                            {experience.company}
+                                        </span>
+
+                                        <span className="location">
+                                            {experience.location}
+                                        </span>
                                     </div>
                                 </div>
-                                <div className="duration">{experience.duration}</div>
+
+                                <div className="duration">
+                                    {experience.duration}
+                                </div>
                             </div>
 
                             <div className="card-content">
-                                <p className="role-description">{experience.description}</p>
+
+                                <p className="role-description">
+                                    {experience.description}
+                                </p>
 
                                 <div className="achievements">
-                                    <h4>Key Achievements</h4>
+                                    <h4>Key Contributions</h4>
+
                                     <ul>
-                                        {experience.achievements.map((achievement, idx) => (
-                                            <li key={idx}>{achievement}</li>
-                                        ))}
+                                        {experience.achievements.map(
+                                            (achievement, idx) => (
+                                                <li key={idx}>
+                                                    {achievement}
+                                                </li>
+                                            )
+                                        )}
                                     </ul>
                                 </div>
 
                                 <div className="technologies">
                                     <h4>Technologies</h4>
+
                                     <div className="tech-tags">
-                                        {experience.technologies.map((tech, idx) => (
-                                            <span key={idx} className="tech-tag">{tech}</span>
-                                        ))}
+                                        {experience.technologies.map(
+                                            (tech, idx) => (
+                                                <span
+                                                    key={idx}
+                                                    className="tech-tag"
+                                                >
+                                                    {tech}
+                                                </span>
+                                            )
+                                        )}
                                     </div>
                                 </div>
                             </div>
                         </div>
                     ))}
                 </div>
+
             </div>
         </div>
     );

@@ -1,202 +1,403 @@
-import React, { useEffect, useState, useRef, useCallback } from "react";
-import { gsap } from "gsap";
-import { ScrollTrigger } from "gsap/ScrollTrigger";
-import Particles from "react-tsparticles";
-import { FaCode, FaRocket, FaDownload, FaPlay } from "react-icons/fa";
-import { BiCodeAlt } from "react-icons/bi";
+import React, { useEffect, useState, useRef } from "react";
+import {
+  FaCode,
+  FaRocket,
+  FaEnvelope,
+  FaArrowRight,
+} from "react-icons/fa";
+import { HiSparkles } from "react-icons/hi";
+import { SiAngular, SiReact, SiTypescript } from "react-icons/si";
+
 import Experience1 from "../Experience/Experience";
 import Projects from "../ProjectCompo/Project";
 import Contactinfo from "../Contact/Contact";
 import AboutMe from "../Aboutme/about";
-import "bootstrap/dist/css/bootstrap.min.css";
+import Footer from "../Footer/Footer";
+
+import profileImage from "../images/profile_img.png";
+
 import "./Navbar.css";
 
-gsap.registerPlugin(ScrollTrigger);
+const roles = [
+  "Full Stack Developer",
+  "Angular Developer",
+  "UI Engineer",
+];
 
-const Navelement = () => {
-  const [theme, setTheme] = useState("dark");
+const Navelement = ({ setActiveSection }) => {
   const [typedText, setTypedText] = useState("");
-  const [activeSection, setActiveSection] = useState("home");
-  const [isMobile, setIsMobile] = useState(false);
   const mainRef = useRef(null);
-  const cursorRef = useRef(null);
 
-  const roles = ["Frontend Developer", "Problem Solver"];
+  /* =========================================
+     TYPING EFFECT
+  ========================================= */
 
-  const toggleTheme = useCallback(() => {
-    setTheme(prev => (prev === "dark" ? "light" : "dark"));
-  }, []);
-
-  // Media query listener
   useEffect(() => {
-    const handleResize = () => {
-      const mobile = window.innerWidth <= 768;
-      setIsMobile(mobile);
-    };
-    handleResize();
-    window.addEventListener("resize", handleResize);
-    return () => window.removeEventListener("resize", handleResize);
-  }, []);
-
-  // Typing effect
-  useEffect(() => {
-    let roleIndex = 0, charIndex = 0, isDeleting = false;
+    let roleIndex = 0;
+    let charIndex = 0;
+    let isDeleting = false;
     let timeout;
+
     const type = () => {
-      const current = roles[roleIndex];
-      if (isDeleting) {
-        charIndex--;
-        setTypedText(current.slice(0, charIndex));
-        if (charIndex === 0) {
-          isDeleting = false;
-          roleIndex = (roleIndex + 1) % roles.length;
+      const currentRole = roles[roleIndex];
+
+      if (!isDeleting) {
+        charIndex++;
+
+        setTypedText(
+          currentRole.slice(0, charIndex)
+        );
+
+        if (charIndex === currentRole.length) {
+          isDeleting = true;
+
+          timeout = setTimeout(type, 2000);
+          return;
         }
       } else {
-        charIndex++;
-        setTypedText(current.slice(0, charIndex));
-        if (charIndex === current.length) {
-          setTimeout(() => { isDeleting = true; }, 1700);
+        charIndex--;
+
+        setTypedText(
+          currentRole.slice(0, charIndex)
+        );
+
+        if (charIndex === 0) {
+          isDeleting = false;
+          roleIndex =
+            (roleIndex + 1) % roles.length;
         }
       }
-      const speed = isDeleting ? 50 : 140;
-      timeout = setTimeout(type, speed);
-    };
-    type();
-    return () => clearTimeout(timeout);
-  }, [roles]);
 
-  // GSAP entrance
-  useEffect(() => {
-    const tl = gsap.timeline();
-    tl.fromTo(
-      mainRef.current,
-      { opacity: 0, scale: 0.95 },
-      { opacity: 1, scale: 1, duration: 1.1, ease: "power3.out" }
-    );
-    tl.fromTo(
-      ".nav-item",
-      { y: 20, opacity: 0 },
-      { y: 0, opacity: 1, duration: 0.5, stagger: 0.07, ease: "power2.out" },
-      "-=0.6"
-    );
+      timeout = setTimeout(
+        type,
+        isDeleting ? 45 : 100
+      );
+    };
+
+    type();
+
+    return () => clearTimeout(timeout);
   }, []);
 
+  /* =========================================
+     ACTIVE SECTION OBSERVER
+  ========================================= */
+
+  useEffect(() => {
+    if (!setActiveSection) return;
+
+    const sectionIds = [
+      "home",
+      "about-me",
+      "project",
+      "experience",
+      "contact",
+    ];
+
+    const observer =
+      new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              setActiveSection(
+                entry.target.id
+              );
+            }
+          });
+        },
+        {
+          rootMargin:
+            "-40% 0px -55% 0px",
+          threshold: 0,
+        }
+      );
+
+    sectionIds.forEach((id) => {
+      const element =
+        document.getElementById(id);
+
+      if (element) {
+        observer.observe(element);
+      }
+    });
+
+    return () => observer.disconnect();
+  }, [setActiveSection]);
+
+  /* =========================================
+     STATS
+  ========================================= */
+
   const stats = [
-    { number: "10+", label: "Projects", icon: <FaCode /> },
-    { number: "2+", label: "Years Exp", icon: <FaRocket /> },
-    { number: "100%", label: "Success Rate", icon: <BiCodeAlt /> }
+    {
+      number: "3+",
+      label: "Years Experience",
+      icon: <FaCode />,
+    },
+    {
+      number: "2",
+      label: "Enterprise Projects",
+      icon: <FaRocket />,
+    },
+    {
+      number: "10+",
+      label: "Technologies",
+      icon: <FaCode />,
+    },
   ];
 
   return (
-    <div className={`portfolio-container ${theme}`} ref={mainRef}>
-      <div className={`main-content ${theme}`}>
-        <Particles
-          className="particles-bg"
-          options={{
-            particles: {
-              number: { value: 60 },
-              size: { value: { min: 1, max: 3 } },
-              move: { speed: 0.3, random: true },
-              opacity: { value: 0.2 },
-              links: {
-                enable: true,
-                distance: 120,
-                opacity: 0.1,
-                color: theme === "dark" ? "#fff" : "#000",
-              }
-            },
-            interactivity: {
-              events: {
-                onHover: { enable: true, mode: "repulse" },
-                onClick: { enable: true, mode: "push" }
-              }
-            }
-          }}
-        />
+    <div
+      className="portfolio-root"
+      ref={mainRef}
+    >
+      <div className="main-content-v2">
 
-        <section id="home" className="content-section hero-section">
-          <div className="hero-container">
-            <div className="hero-content">
-              <div className="hero-badge">
-                <FaCode className="badge-icon" />
-                <span>Available for work</span>
+        {/* =========================================
+            HERO
+        ========================================= */}
+
+        <section
+          id="home"
+          className="section-block hero-v2"
+        >
+          <div className="hero-grid">
+
+            {/* =====================================
+                LEFT CONTENT
+            ===================================== */}
+
+            <div
+              className="hero-left"
+              style={{
+                animation:
+                  "slideInLeft 0.8s var(--ease-out) both",
+              }}
+            >
+
+              {/* AVAILABLE BADGE */}
+
+              <div className="hero-badge-v2">
+                <span className="badge-pulse-dot" />
+
+                <HiSparkles />
+
+                <span>
+                  Available for work
+                </span>
               </div>
-              <h1 className="hero-title">
-                <span className="title-line">Hi, I'm</span>
-                <span className="title-name">ST</span>
+
+              {/* NAME */}
+
+              <h1 className="hero-heading">
+
+                <span className="hero-greeting">
+                  Hi, I'm
+                </span>
+
+                <span className="hero-name-gradient">
+                  Silambarasan
+                </span>
+
               </h1>
-              <div className="hero-subtitle">
-                <span className="typed-text">{typedText}</span>
-                <span className="cursor" ref={cursorRef}>|</span>
+
+              {/* ROLE */}
+
+              <div className="hero-typed-row">
+
+                <span className="typed-role">
+                  {typedText}
+                </span>
+
+                <span className="typed-cursor">
+                  |
+                </span>
+
               </div>
-              <p className="hero-description">
-                Passionate about creating exceptional digital experiences through
-                clean code, innovative design, and cutting-edge technology.
-                Let's build something amazing together.
-              </p>
-              <div className="hero-buttons">
-                <button className="btn btn-primary">
-                  <FaPlay /><span>View My Work</span>
-                </button>
-                <button className="btn btn-secondary">
-                  <FaDownload /><span>Download CV</span>
-                </button>
+
+              {/* DESCRIPTION */}
+
+              <p className="hero-desc">Full Stack Developer specializing in Angular, TypeScript & React.</p>
+
+              {/* ACTIONS */}
+
+              <div className="hero-actions">
+
+                <a
+                  href="#project"
+                  className="btn-v2 btn-gradient"
+                >
+                  <span>
+                    View Projects
+                  </span>
+
+                  <FaArrowRight />
+                </a>
+
+                <a
+                  href="#contact"
+                  className="btn-v2 btn-outline"
+                >
+                  <FaEnvelope />
+
+                  <span>
+                    Get In Touch
+                  </span>
+                </a>
+
               </div>
-              <div className="hero-stats">
-                {stats.map(stat => (
-                  <div key={stat.label} className="stat-item">
-                    <div className="stat-icon">{stat.icon}</div>
-                    <div className="stat-number">{stat.number}</div>
-                    <div className="stat-label">{stat.label}</div>
+
+              {/* STATS */}
+
+              <div className="hero-stats-row">
+
+                {stats.map((stat) => (
+                  <div
+                    className="stat-card-v2"
+                    key={stat.label}
+                  >
+
+                    <span className="stat-icon-v2">
+                      {stat.icon}
+                    </span>
+
+                    <span className="stat-num-v2">
+                      {stat.number}
+                    </span>
+
+                    <span className="stat-lbl-v2">
+                      {stat.label}
+                    </span>
+
                   </div>
                 ))}
+
               </div>
             </div>
 
-            <div className="hero-visual">
-              <div className="code-window">
-                <div className="window-header">
-                  <div className="window-controls">
-                    <span className="control close"></span>
-                    <span className="control minimize"></span>
-                    <span className="control maximize"></span>
-                  </div>
-                  <div className="window-title">portfolio.js</div>
+            {/* =====================================
+                RIGHT VISUAL
+            ===================================== */}
+
+            <div
+              className="hero-right"
+              style={{
+                animation:
+                  "slideInRight 0.8s var(--ease-out) 0.15s both",
+              }}
+            >
+
+              <div className="profile-showcase">
+
+                {/* GLOWING CIRCLE */}
+
+                <div className="profile-orbit" />
+
+                <div className="profile-orbit profile-orbit-two" />
+
+                {/* PROFILE IMAGE */}
+
+                <div className="profile-image-container">
+
+                  <img
+                    src={profileImage}
+                    alt="Silambarasan - Full Stack Developer"
+                    className="profile-image"
+                  />
+
                 </div>
-                <div className="code-content">
-                  <div className="code-line">
-                    <span className="keyword">const</span>
-                    <span className="variable"> developer</span>
-                    <span className="operator"> = </span>
-                    <span className="string">"Hi, I'm"</span>
-                  </div>
-                  <div className="code-line">
-                    <span className="keyword">const</span>
-                    <span className="variable"> skills</span>
-                    <span className="operator"> = </span>
-                    <span className="bracket">[</span>
-                  </div>
-                  <div className="code-line indent"><span className="string">"React"</span><span className="comma">,</span></div>
-                  <div className="code-line indent"><span className="string">"JavaScript"</span><span className="comma">,</span></div>
-                  <div className="code-line indent"><span className="string">"Angular"</span><span className="comma">,</span></div>
-                  <div className="code-line indent"><span className="string">"Html"</span><span className="comma">,</span></div>
-                  <div className="code-line indent"><span className="string">"CSS"</span><span className="comma">,</span></div>
-                  <div className="code-line indent"><span className="string">"PHP"</span></div>
-                  <div className="code-line"><span className="bracket">]</span></div>
+
+                {/* ANGULAR */}
+
+                <div className="tech-badge tech-angular">
+                  <SiAngular color="#DD0031" />
                 </div>
+
+                {/* TYPESCRIPT */}
+
+                <div className="tech-badge tech-typescript">
+                  <SiTypescript color="#3178C6" />
+                </div>
+
+                {/* REACT */}
+
+                <div className="tech-badge tech-react">
+                  <SiReact color="#61DAFB" />
+                </div>
+
+                {/* SIDE TAGLINE */}
+                <div className="portfolio-tagline">
+                  <span>BUILD</span>
+                  <span>LEARN</span>
+                  <span>IMPROVE</span>
+                  <span>REPEAT</span>
+
+                  <div className="tagline-line" />
+                </div>
+
               </div>
+
             </div>
           </div>
-          <div className="scroll-indicator">
-            <div className="scroll-line"></div>
-            <div className="scroll-text">Scroll Down</div>
+
+          {/* SCROLL */}
+
+          <div className="scroll-hint">
+            <div className="scroll-pill" />
+
+            <span>
+              Scroll
+            </span>
           </div>
+
         </section>
 
-        <section id="about-me" className="content-section"><AboutMe /></section>
-        <section id="project" className="content-section"><Projects /></section>
-        <section id="experience" className="content-section"><Experience1 /></section>
-        <section id="contact" className="content-section"><Contactinfo /></section>
+        {/* =========================================
+            ABOUT
+        ========================================= */}
+
+        <section
+          id="about-me"
+          className="section-block"
+        >
+          <AboutMe />
+        </section>
+
+        {/* =========================================
+            PROJECTS
+        ========================================= */}
+
+        <section
+          id="project"
+          className="section-block"
+        >
+          <Projects />
+        </section>
+
+        {/* =========================================
+            EXPERIENCE
+        ========================================= */}
+
+        <section
+          id="experience"
+          className="section-block"
+        >
+          <Experience1 />
+        </section>
+
+        {/* =========================================
+            CONTACT
+        ========================================= */}
+
+        <section
+          id="contact"
+          className="section-block"
+        >
+          <Contactinfo />
+        </section>
+
+        <Footer />
+
       </div>
     </div>
   );

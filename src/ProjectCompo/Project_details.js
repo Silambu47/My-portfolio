@@ -1,14 +1,51 @@
 import React, { useState, useEffect } from "react";
-import BK1 from "../images/bk1.png";
-import BK2 from "../images/bk2.jpg";
-import BK3 from "../images/bk3.jpg";
+// Image imports removed - files not found
 import "./Project_details.css";
+import { SiAngular, SiWebpack, SiReact, SiJavascript, SiCss3 } from "react-icons/si";
+import ExtensionIcon from "@mui/icons-material/Extension";
+import DesignServicesIcon from "@mui/icons-material/DesignServices";
+import HubIcon from "@mui/icons-material/Hub";
+import ReceiptIcon from "@mui/icons-material/Receipt";
+import LinkIcon from "@mui/icons-material/Link";
+import SettingsIcon from "@mui/icons-material/Settings";
+import ViewSidebarIcon from "@mui/icons-material/ViewSidebar";
+import PhotoLibraryIcon from "@mui/icons-material/PhotoLibrary";
+import WorkIcon from "@mui/icons-material/Work";
+import EmailIcon from "@mui/icons-material/Email";
+import DevicesIcon from "@mui/icons-material/Devices";
+
+import feeSettingsImg from "../images/Neverskip-projects/Fee-Settings.png";
+import importImg from "../images/Neverskip-projects/import.png";
+import importAuditImg from "../images/Neverskip-projects/Import-audit-log.png";
+import studentSettingsImg from "../images/Neverskip-projects/Student-settings.png";
+import loginPageImg from "../images/Neverskip-projects/Login-Page.png";
+import portfolioHomeImg from "../images/Port-polio/homepage.png";
+import portfolioSkillsImg from "../images/Port-polio/skills.png";
+import portfolioContactImg from "../images/Port-polio/contact.png";
+import portfolioMobileImg from "../images/Port-polio/mobileview.png";
+
+const feePortalGallery = [loginPageImg, importImg, importAuditImg, feeSettingsImg, studentSettingsImg];
+const portfolioGallery = [portfolioHomeImg, portfolioSkillsImg, portfolioContactImg, portfolioMobileImg];
+const placeholderGallery = ["", "", "", "", "", ""];
+
+const TECH_ICONS = {
+    "Angular 18": (props) => <SiAngular {...props} color="#DD0031" />,
+    "Standalone Components": ExtensionIcon,
+    "Angular Material": DesignServicesIcon,
+    "RxJS": HubIcon,
+    "Module Federation": (props) => <SiWebpack {...props} color="#8DD6F9" />,
+    "React": (props) => <SiReact {...props} color="#61DAFB" />,
+    "JavaScript": (props) => <SiJavascript {...props} color="#F7DF1E" />,
+    "CSS3": (props) => <SiCss3 {...props} color="#1572B6" />,
+    "Responsive Design": DevicesIcon,
+};
 
 const Projectdetails = ({ selectedProjectIndex }) => {
     const [currentIndex, setCurrentIndex] = useState(0);
     const [isVisible, setIsVisible] = useState(false);
     const [activeFeature, setActiveFeature] = useState(null);
-    const images = [BK1, BK2, BK3, BK1, BK2, BK3];
+    const galleries = { 0: feePortalGallery, 2: portfolioGallery };
+    const images = galleries[selectedProjectIndex] || placeholderGallery;
 
     useEffect(() => {
         setIsVisible(true);
@@ -29,26 +66,26 @@ const Projectdetails = ({ selectedProjectIndex }) => {
 
     const data = [
         {
-            project_name: "BookMyShow Clone",
-            description: "An immersive cinema experience platform that brings entertainment to your fingertips with seamless booking capabilities.",
+            project_name: "Fee Portal",
+            description: "Angular 18 micro-frontend for school fee management at Powerschool Neverskip, covering fee groups, imports, audit trails, and settings.",
             features: [
-                "🔐 Secure user authentication & registration",
-                "🎬 Interactive movie browsing with rich details",
-                "🔍 Smart search with advanced filtering",
-                "🎭 Real-time showtime & theater listings",
-                "💺 Dynamic seat selection with 3D preview",
-                "📚 Comprehensive booking history dashboard"
+                "Fee management screens built as standalone Angular components",
+                "Reusable audit log showing field-level changes, grouped by date, with search and export",
+                "Fee Import and Fee Due Import wired through a dedicated adapter, shared mapper unchanged",
+                "Student Category, Student Settings and Fee Global Settings connected to audit logs"
             ],
+            featureIcons: [ExtensionIcon, ReceiptIcon, LinkIcon, SettingsIcon],
             technologies: [
-                "HTML5",
-                "CSS3",
-                "JavaScript (ES6+)",
-                "Bootstrap 4"
+                "Angular 18",
+                "Standalone Components",
+                "Angular Material",
+                "RxJS",
+                "Module Federation"
             ],
-            projectlink: 'https://chatgpt.com/c/bb4320cf-901d-469d-9824-3ed1bbc19ec6',
-            category: "Web Application",
+            projectlink: 'https://app.neverskip.com/appnew/login.php',
+            category: "Education",
             status: "Completed",
-            duration: "3 months"
+            duration: "2024 - Present"
         },
         {
             project_name: "Hospital Management System",
@@ -76,28 +113,25 @@ const Projectdetails = ({ selectedProjectIndex }) => {
             duration: "6 months"
         },
         {
-            project_name: "E-Commerce Platform",
-            description: "Next-generation shopping experience with AI-powered recommendations and seamless checkout flow.",
+            project_name: "Personal Portfolio Website",
+            description: "Personal portfolio built with React to showcase projects, skills, and experience, deployed on GitHub Pages.",
             features: [
-                "🛒 Smart shopping cart with recommendations",
-                "💳 Multiple payment gateway integration",
-                "📱 Progressive Web App capabilities",
-                "🎯 Personalized user experience",
-                "📈 Real-time analytics dashboard",
-                "🔔 Push notification system"
+                "Responsive layout with a sidebar and mobile top bar",
+                "Project showcase with image gallery and detail modal",
+                "Skills, services, and career path sections",
+                "Contact form with EmailJS integration"
             ],
+            featureIcons: [ViewSidebarIcon, PhotoLibraryIcon, WorkIcon, EmailIcon],
             technologies: [
                 "React",
-                "Next.js",
-                "TypeScript",
-                "Stripe API",
-                "PostgreSQL",
-                "Redis"
+                "JavaScript",
+                "CSS3",
+                "Responsive Design"
             ],
-            projectlink: 'https://example.com/ecommerce',
-            category: "E-Commerce",
+            projectlink: 'https://silambu47.github.io/My-portfolio/',
+            category: "Web Application",
             status: "Completed",
-            duration: "4 months"
+            duration: "2024"
         },
         {
             project_name: "AI Chat Assistant",
@@ -217,6 +251,27 @@ const Projectdetails = ({ selectedProjectIndex }) => {
                                 </svg>
                             </button>
                         </div>
+                        <div className="tech-section">
+                            <div className="section-header">
+                                <h2>Technology Stack</h2>
+                                <div className="tech-counter">{currentProject.technologies.length} Technologies</div>
+                            </div>
+                            <div className="tech-grid">
+                                {currentProject.technologies.map((tech, idx) => (
+                                    <div
+                                        key={idx}
+                                        className="tech-card"
+                                        style={{ animationDelay: `${idx * 0.05}s` }}
+                                    >
+                                        <div className="tech-content">
+                                            {TECH_ICONS[tech] && React.createElement(TECH_ICONS[tech], { className: "tech-icon", "aria-hidden": "true" })}
+                                            <span className="tech-name">{tech}</span>
+                                            <div className="tech-glow"></div>
+                                        </div>
+                                    </div>
+                                ))}
+                            </div>
+                        </div>
                     </div>
 
                     <div className="project-details">
@@ -243,29 +298,9 @@ const Projectdetails = ({ selectedProjectIndex }) => {
                                         style={{ animationDelay: `${idx * 0.1}s` }}
                                     >
                                         <div className="feature-content">
+                                            {currentProject.featureIcons?.[idx] && React.createElement(currentProject.featureIcons[idx], { className: "feature-icon", "aria-hidden": "true" })}
                                             <span className="feature-text">{feature}</span>
                                             <div className="feature-hover-effect"></div>
-                                        </div>
-                                    </div>
-                                ))}
-                            </div>
-                        </div>
-
-                        <div className="tech-section">
-                            <div className="section-header">
-                                <h2>Technology Stack</h2>
-                                <div className="tech-counter">{currentProject.technologies.length} Technologies</div>
-                            </div>
-                            <div className="tech-grid">
-                                {currentProject.technologies.map((tech, idx) => (
-                                    <div
-                                        key={idx}
-                                        className="tech-card"
-                                        style={{ animationDelay: `${idx * 0.05}s` }}
-                                    >
-                                        <div className="tech-content">
-                                            <span className="tech-name">{tech}</span>
-                                            <div className="tech-glow"></div>
                                         </div>
                                     </div>
                                 ))}
